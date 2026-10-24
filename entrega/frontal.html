@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>GOMNI ONE</title>
+<meta name="description" content="GOMNI ONE. Accounts, markets and digital assets. One entry to the whole GOMNI ecosystem, now on GOMNEX.">
+<meta name="theme-color" content="#0a0c09">
+<link rel="icon" href="/welcome/marca/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/welcome/marca/apple-touch-icon.png">
+<style>
+:root{--bg:#0a0c09;--bg2:#121610;--linha:#20261b;--texto:#eef1e8;--suave:#9aa38f;--lima:#c8ff2e;--lima2:#a8da1f;--ouro:#e6c84a;--verde:#3ddc84;--verm:#d9484e}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--texto);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.olho{color:var(--lima);font-size:13px;font-weight:700;letter-spacing:.28em;text-transform:uppercase}
+h2{font-size:clamp(30px,7.5vw,44px);font-weight:800;letter-spacing:-.9px;line-height:1.08}
+h2 b{color:var(--lima)}
+
+header{position:sticky;top:0;z-index:20;background:rgba(10,12,9,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo img{height:40px;display:block}
+.ham{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#161a13;border:1px solid var(--linha)}
+.ham span{display:block;width:20px;height:2px;background:var(--texto);border-radius:2px;box-shadow:0 7px 0 var(--texto),0 -7px 0 var(--texto)}
+
+.menu{position:fixed;inset:0;z-index:50;background:var(--bg);transform:translateX(100%);transition:transform .25s ease;overflow-y:auto;padding:16px 22px 40px}
+.menu.aberto{transform:none}
+.menu .cabeca{display:flex;align-items:center;justify-content:space-between;height:60px}
+.menu .fechar{width:48px;height:48px;font-size:30px;line-height:48px;text-align:center;border-radius:14px;background:#161a13;border:1px solid var(--linha)}
+.menu .botoes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:999px;font-weight:700;font-size:16px}
+.btn.claro{background:var(--lima);color:#0a0c09}
+.btn.escuro{background:#161a13;border:1px solid var(--linha)}
+.item{display:flex;align-items:center;gap:16px;padding:18px 2px;font-size:18px;width:100%;text-align:left;border-bottom:1px solid var(--linha)}
+.item svg{width:22px;height:22px;flex:none;color:var(--suave)}
+.item .seta{margin-left:auto;transition:transform .2s}
+.grupo.aberto .seta{transform:rotate(180deg)}
+.sub{display:none;padding:0 0 10px 40px}
+.grupo.aberto .sub{display:block}
+.sub a{display:block;padding:10px 0;color:var(--suave);font-size:16px}
+.linguas{display:flex;gap:8px;padding:22px 0 0;flex-wrap:wrap}
+.linguas button{padding:9px 16px;border-radius:999px;border:1px solid var(--linha);color:var(--suave);font-weight:600;font-size:14px}
+.linguas button.activo{background:var(--lima);color:#0a0c09;border-color:var(--lima)}
+
+.hero{padding:56px 0 20px;text-align:left}
+.hero h1{font-size:clamp(44px,12.5vw,84px);font-weight:800;letter-spacing:-2.2px;line-height:.98;margin:18px 0 22px}
+.hero p{color:var(--suave);font-size:18px;line-height:1.55;max-width:560px}
+.hero .accoes{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hero .accoes .btn{flex:1;min-width:150px;height:58px;font-size:17px}
+
+.cartao-zona{position:relative;padding:34px 0 46px}
+.cartao-zona:before{content:"";position:absolute;left:50%;top:50%;width:120%;height:80%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(200,255,46,.22),transparent 65%);pointer-events:none}
+.cartao{position:relative;max-width:420px;margin:0 auto;aspect-ratio:1.62;border-radius:26px;padding:26px 28px;background:linear-gradient(135deg,#1a1d16 0%,#0c0e0a 45%,#15180f 100%);border:1px solid transparent;background-clip:padding-box;box-shadow:0 30px 70px rgba(0,0,0,.6);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.cartao:before{content:"";position:absolute;inset:-1px;border-radius:27px;padding:1px;background:linear-gradient(135deg,var(--lima),#7a5cff 60%,var(--ouro));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.cartao:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.06) 50%,transparent 60%)}
+.cartao .topo{display:flex;justify-content:space-between;align-items:center}
+.cartao .topo img{width:48px;height:48px}
+.cartao .rede{display:flex;align-items:center;gap:8px;border:1px solid rgba(230,200,74,.6);color:var(--ouro);border-radius:999px;padding:8px 16px;font-weight:700;font-size:17px}
+.cartao .chip{width:52px;height:40px;border-radius:9px;background:linear-gradient(135deg,#f0d78a,#b08a2e);box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
+.cartao .numero{font-size:clamp(17px,5.2vw,25px);letter-spacing:.1em;white-space:nowrap;font-weight:700;font-family:"SF Mono",ui-monospace,Menlo,monospace}
+.cartao .base{display:flex;justify-content:space-between;font-size:14px;letter-spacing:.2em;font-weight:800}
+.cartao .base b{color:var(--lima)}
+
+.atalhos{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-between;padding:26px 0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);color:var(--suave);font-size:14px;letter-spacing:.22em;text-transform:uppercase}
+
+.conta{padding:56px 0 30px;text-align:center}
+.conta .grande{font-size:clamp(48px,13vw,80px);font-weight:800;color:var(--lima);letter-spacing:-2px;line-height:1}
+.conta h2{margin-top:8px;text-align:center}
+.conta p{color:var(--suave);margin-top:14px;font-size:17px}
+.louros{display:flex;justify-content:center;gap:18px;margin:34px 0 26px;flex-wrap:wrap}
+.louro{display:flex;align-items:center;gap:6px}
+.louro svg{width:26px;height:54px;color:var(--lima2)}
+.louro .t{text-align:center;min-width:120px}
+.louro .t b{display:block;font-size:22px;color:var(--lima)}
+.louro .t span{font-size:14px;color:var(--lima2)}
+.seguro{display:flex;justify-content:center;align-items:center;gap:8px;font-size:16px;margin-bottom:22px}
+.seguro svg{width:20px;height:20px;color:var(--lima)}
+.cta{display:inline-flex;align-items:center;justify-content:center;width:min(100%,380px);height:58px;border-radius:999px;background:var(--lima);color:#0a0c09;font-weight:800;font-size:18px}
+
+.mercados{padding:20px 0 30px}
+.tabs{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--linha);margin-bottom:6px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:12px 0;font-size:17px;font-weight:600;color:var(--suave);white-space:nowrap;position:relative}
+.tab.activo{color:var(--texto)}
+.tab.activo:after{content:"";position:absolute;left:30%;right:30%;bottom:-1px;height:3px;border-radius:2px;background:var(--lima)}
+.linha{display:grid;grid-template-columns:1fr auto 84px;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid rgba(32,38,27,.5)}
+.linha .moeda{display:flex;align-items:center;gap:12px;min-width:0}
+.linha img,.linha .letra{width:36px;height:36px;border-radius:50%;flex:none;background:#20261a;object-fit:cover}
+.linha .letra{display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--lima)}
+.linha .nome b{font-size:17px}
+.linha .nome small{display:block;color:var(--ouro);font-size:12px;margin-top:2px}
+.linha .preco{font-size:17px;font-weight:600;text-align:right}
+.linha .var{font-size:16px;text-align:right}
+.sobe{color:var(--verde)}.desce{color:var(--verm)}
+.ver{display:block;text-align:center;color:var(--suave);padding:16px;font-size:16px}
+.vazio{color:var(--suave);text-align:center;padding:30px 0}
+
+.feats{padding:60px 0 20px;border-top:1px solid var(--linha)}
+.feats h2{margin-top:14px}
+.feat{padding:34px 0 30px;border-bottom:1px solid var(--linha)}
+.feat svg{width:30px;height:30px;color:var(--texto)}
+.feat h3{font-size:30px;font-weight:700;margin:22px 0 10px;letter-spacing:-.5px}
+.feat p{color:var(--suave);font-size:17px;line-height:1.55}
+.feat a{display:inline-block;margin-top:14px;color:var(--lima);font-weight:600}
+
+.safu{text-align:center;padding:60px 0 44px;border-top:1px solid var(--linha)}
+.safu h2{text-align:center}
+.safu p{color:var(--suave);font-size:17px;line-height:1.55;margin:16px auto 0;max-width:620px}
+.safu .big{font-size:clamp(36px,10vw,58px);font-weight:800;color:var(--lima);margin-top:26px;letter-spacing:-1.5px}
+.safu .leg{font-size:16px;color:var(--suave)}
+.safu .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.safu .stats div{background:var(--bg2);border:1px solid var(--linha);border-radius:18px;padding:18px 10px}
+.safu .stats div b{display:block;font-size:28px;color:var(--lima)}
+.safu .stats div span{font-size:14px;color:var(--suave)}
+
+.app{text-align:center;padding:50px 0;border-top:1px solid var(--linha)}
+.app h2{text-align:center}
+.app p{color:var(--suave);font-size:17px;margin-top:10px}
+.app .mock{margin:26px auto 0;width:min(100%,340px);background:var(--bg2);border:1px solid var(--linha);border-radius:28px;padding:18px;text-align:left}
+.app .mock .bal{font-size:13px;color:var(--suave)}
+.app .mock .val{font-size:30px;font-weight:800;margin:4px 0 14px}
+.app .mock .card{background:#171c12;border-radius:14px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.app .mock .card b{font-size:15px}
+.app .mock .card small{color:var(--ouro);font-size:12px;display:block}
+.app .lojas{display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.app .loja{border:1px solid var(--linha);border-radius:999px;padding:10px 16px;font-size:14px;color:var(--suave)}
+
+.faq{padding:50px 0 10px;border-top:1px solid var(--linha)}
+.faq h2{text-align:center;margin-bottom:10px}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{list-style:none;display:flex;align-items:center;gap:16px;padding:20px 0;font-size:17px;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .n{flex:none;width:40px;height:40px;border:1px solid var(--linha);border-radius:10px;display:grid;place-items:center;color:var(--suave)}
+.faq summary .mais{margin-left:auto;font-size:26px;color:var(--suave);transition:transform .2s}
+.faq details[open] .mais{transform:rotate(45deg)}
+.faq .r{padding:0 0 20px 56px;color:var(--suave);line-height:1.55;font-size:15px}
+
+.cta2{text-align:center;padding:56px 0;border-top:1px solid var(--linha)}
+.cta2 p{font-size:20px;margin-bottom:22px;font-weight:600}
+
+footer{border-top:1px solid var(--linha);padding:10px 0 46px;color:var(--suave);font-size:15px}
+footer details{border-bottom:1px solid var(--linha)}
+footer summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:18px;color:var(--texto);cursor:pointer}
+footer summary::-webkit-details-marker{display:none}
+footer summary span{font-size:26px;color:var(--suave);transition:transform .2s}
+footer details[open] summary span{transform:rotate(45deg)}
+footer .links{padding:0 0 16px}
+footer .links a{display:block;padding:8px 0}
+footer .social{display:flex;gap:22px;padding:30px 0 10px}
+footer .social svg{width:26px;height:26px}
+footer .prefs{display:flex;gap:10px;padding:18px 0 28px;border-bottom:1px solid var(--linha);flex-wrap:wrap}
+footer .prefs button{padding:8px 14px;border-radius:999px;border:1px solid var(--linha);color:var(--suave);font-size:14px}
+footer .prefs button.activo{color:var(--lima);border-color:var(--lima)}
+footer .legal{padding-top:24px;font-size:14px;line-height:1.6}
+footer .legal b{color:var(--texto)}
+footer .copy{margin-top:18px;font-size:13px}
+@media(min-width:900px){
+  .hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px;padding:80px 0 40px}
+  .cartao-zona{padding:0}
+  .safu .stats{grid-template-columns:repeat(3,1fr)}
+  .feats .grelha{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  .feat{border:1px solid var(--linha);border-radius:22px;padding:30px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/welcome/assets/logo.svg" alt="GOMNI ONE" onerror="this.outerHTML='<b style=font-size:22px>GOMNI <span style=color:#c8ff2e>ONE</span></b>'"></a>
+    <button class="ham" id="abrir" aria-label="Menu"><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="cabeca"><img src="/welcome/assets/logo.svg" alt="" style="height:32px" onerror="this.remove()"><button class="fechar" id="fechar" aria-label="Close">&times;</button></div>
+  <div class="botoes">
+    <a class="btn escuro" href="/welcome/login.html" data-i="login"></a>
+    <a class="btn claro" href="/welcome/registo.html" data-i="signup"></a>
+  </div>
+  <a class="item" href="/welcome/login.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg><span data-i="m_bank"></span></a>
+  <a class="item" href="#mercados" data-fecha><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span data-i="m_markets"></span></a>
+  <div class="grupo">
+    <button class="item" data-grupo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><span data-i="m_trade"></span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="sub"><a href="/welcome/login.html" data-i="m_convert"></a><a href="/welcome/login.html">Spot</a><a href="/welcome/login.html">Futures</a></div>
+  </div>
+  <div class="grupo">
+    <button class="item" data-grupo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8c0-2 3-3 7-3s7 1 7 3-3 3-7 3-7 1-7 3 3 3 7 3 7-1 7-3"/></svg><span data-i="m_earn"></span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="sub"><a href="/welcome/login.html">Staking GIC</a><a href="/welcome/login.html">Staking vOMNI</a><a href="/welcome/login.html" data-i="m_bonds"></a></div>
+  </div>
+  <a class="item" href="https://gomnex.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M12 22V12M3 7l9 5 9-5"/></svg>GOMNEX</a>
+  <a class="item" href="https://casino.gicomni.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>Casino</a>
+  <a class="item" href="https://t.me/gicomnione"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5a9 9 0 1 1 17-4z"/></svg><span data-i="m_support"></span></a>
+  <div class="linguas" data-linguas></div>
+</div>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="olho">GOMNI ONE · GOMNEX</div>
+      <h1 data-i="h1"></h1>
+      <p data-i="h1p"></p>
+      <div class="accoes">
+        <a class="btn claro" href="/welcome/registo.html"><span data-i="create"></span> →</a>
+        <a class="btn escuro" href="/welcome/login.html" data-i="have"></a>
+      </div>
+    </div>
+    <div class="cartao-zona">
+      <div class="cartao">
+        <div class="topo"><img src="/estatico/bk/brand/symbol-256.png" alt="" onerror="this.remove()"><span class="rede">GOMNEX</span></div>
+        <div class="chip"></div>
+        <div class="numero">5376 •••• •••• 0606</div>
+        <div class="base"><span>GOMNI ONE</span><b>PLATINUM</b></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="atalhos">
+    <a href="/welcome/login.html">Bank</a><a href="/welcome/login.html">Swap GOMNEX</a><a href="/welcome/login.html">Staking vOMNI</a><a href="https://zeroswap.finance">ZeroSwap</a><a href="https://gomnex.com">GOMNEX</a>
+  </nav>
+
+  <section class="conta">
+    <div class="grande num" id="contas">&nbsp;</div>
+    <h2 data-i="trust"></h2>
+    <p data-i="trustp"></p>
+    <div class="louros">
+      <div class="louro"><svg viewBox="0 0 26 54" fill="currentColor"><path d="M22 2c-8 8-14 18-14 30 0 7 3 14 9 20l-2 1C8 47 5 40 5 32 5 19 12 9 21 1z"/><ellipse cx="9" cy="14" rx="5" ry="2.4" transform="rotate(-50 9 14)"/><ellipse cx="6" cy="24" rx="5" ry="2.4" transform="rotate(-25 6 24)"/><ellipse cx="5" cy="35" rx="5" ry="2.4" transform="rotate(5 5 35)"/><ellipse cx="8" cy="45" rx="5" ry="2.4" transform="rotate(35 8 45)"/></svg>
+        <div class="t"><b class="num" id="valorLivro">&nbsp;</b><span data-i="ledgerval"></span></div>
+        <svg viewBox="0 0 26 54" fill="currentColor" style="transform:scaleX(-1)"><path d="M22 2c-8 8-14 18-14 30 0 7 3 14 9 20l-2 1C8 47 5 40 5 32 5 19 12 9 21 1z"/><ellipse cx="9" cy="14" rx="5" ry="2.4" transform="rotate(-50 9 14)"/><ellipse cx="6" cy="24" rx="5" ry="2.4" transform="rotate(-25 6 24)"/><ellipse cx="5" cy="35" rx="5" ry="2.4" transform="rotate(5 5 35)"/><ellipse cx="8" cy="45" rx="5" ry="2.4" transform="rotate(35 8 45)"/></svg></div>
+      <div class="louro"><svg viewBox="0 0 26 54" fill="currentColor"><path d="M22 2c-8 8-14 18-14 30 0 7 3 14 9 20l-2 1C8 47 5 40 5 32 5 19 12 9 21 1z"/><ellipse cx="9" cy="14" rx="5" ry="2.4" transform="rotate(-50 9 14)"/><ellipse cx="6" cy="24" rx="5" ry="2.4" transform="rotate(-25 6 24)"/><ellipse cx="5" cy="35" rx="5" ry="2.4" transform="rotate(5 5 35)"/><ellipse cx="8" cy="45" rx="5" ry="2.4" transform="rotate(35 8 45)"/></svg>
+        <div class="t"><b class="num" id="staking">&nbsp;</b><span data-i="gicstk"></span></div>
+        <svg viewBox="0 0 26 54" fill="currentColor" style="transform:scaleX(-1)"><path d="M22 2c-8 8-14 18-14 30 0 7 3 14 9 20l-2 1C8 47 5 40 5 32 5 19 12 9 21 1z"/><ellipse cx="9" cy="14" rx="5" ry="2.4" transform="rotate(-50 9 14)"/><ellipse cx="6" cy="24" rx="5" ry="2.4" transform="rotate(-25 6 24)"/><ellipse cx="5" cy="35" rx="5" ry="2.4" transform="rotate(5 5 35)"/><ellipse cx="8" cy="45" rx="5" ry="2.4" transform="rotate(35 8 45)"/></svg></div>
+    </div>
+    <div class="seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-i="verif"></span></div>
+    <a class="cta" href="/welcome/registo.html" data-i="signup"></a>
+  </section>
+
+  <section class="mercados" id="mercados">
+    <div class="tabs" id="tabs">
+      <button class="tab activo" data-tab="populares" data-i="t_pop"></button>
+      <button class="tab" data-tab="gomnex">GOMNEX</button>
+      <button class="tab" data-tab="estaveis">Stablecoins</button>
+      <button class="tab" data-tab="todos" data-i="t_all"></button>
+    </div>
+    <div id="lista"><div class="vazio" data-i="loading"></div></div>
+    <a class="ver" href="/welcome/login.html" data-i="viewall"></a>
+  </section>
+
+  <section class="feats">
+    <div class="olho" data-i="one"></div>
+    <h2 data-i="oneh"></h2>
+    <div class="grelha">
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10 12 4l9 6M5 10v9M19 10v9M9 10v9M15 10v9M3 19h18"/></svg><h3>Bank</h3><p data-i="f_bank"></p><a href="/welcome/login.html" data-i="open"></a></div>
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg><h3>Swap GOMNEX</h3><p data-i="f_swap"></p><a href="/welcome/login.html" data-i="open"></a></div>
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M5 8c0-2 3-3 7-3s7 1 7 3-3 3-7 3-7 1-7 3 3 3 7 3 7-1 7-3"/></svg><h3>Staking vOMNI</h3><p data-i="f_stake"></p><a href="/welcome/login.html" data-i="open"></a></div>
+    </div>
+  </section>
+
+  <section class="safu">
+    <h2 data-i="safu"></h2>
+    <p data-i="safup"></p>
+    <div class="big num" id="registos">&nbsp;</div>
+    <div class="leg" data-i="entries"></div>
+    <div class="stats">
+      <div><b class="num" id="contratos">&nbsp;</b><span data-i="s_contr"></span></div>
+      <div><b class="num" id="obrigacoes">&nbsp;</b><span data-i="s_bonds"></span></div>
+      <div><b class="num" id="movimentos">&nbsp;</b><span data-i="s_mov"></span></div>
+    </div>
+  </section>
+
+  <section class="app">
+    <h2 data-i="apph"></h2>
+    <p data-i="appp"></p>
+    <div class="mock">
+      <div class="bal" data-i="balance"></div>
+      <div class="val num" id="mockVal">$0.00</div>
+      <div class="card"><div><b>GOMNI</b><small>GOMNEX</small></div><b class="num" id="mockGomni">$0.000000</b></div>
+      <div class="card"><div><b>BTC</b><small>Bitcoin</small></div><b class="num" id="mockBtc">$0.00</b></div>
+      <div class="card"><div><b>BNB</b><small>BNB Smart Chain</small></div><b class="num" id="mockBnb">$0.00</b></div>
+    </div>
+    <div class="lojas"><span class="loja">Safari · Share · Add to Home Screen</span><span class="loja">Chrome · Menu · Add to Home screen</span></div>
+  </section>
+
+  <section class="faq">
+    <h2 data-i="faq"></h2>
+    <div id="faqs"></div>
+  </section>
+
+  <section class="cta2">
+    <p data-i="cta2"></p>
+    <a class="cta" href="/welcome/registo.html" data-i="signupnow"></a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <details><summary><span data-i="f_about"></span><span>+</span></summary><div class="links"><a href="https://gomnex.com">GOMNEX</a><a href="https://zeroswap.finance">ZeroSwap</a><a href="https://t.me/gicomnione" data-i="community"></a></div></details>
+    <details><summary><span data-i="f_products"></span><span>+</span></summary><div class="links"><a href="/welcome/login.html">Bank</a><a href="/welcome/login.html" data-i="m_convert"></a><a href="/welcome/login.html">Spot</a><a href="/welcome/login.html">Futures</a><a href="/welcome/login.html">Staking</a><a href="/welcome/login.html" data-i="m_bonds"></a><a href="https://casino.gicomni.com">Casino</a></div></details>
+    <details><summary><span data-i="f_service"></span><span>+</span></summary><div class="links"><a href="/welcome/registo.html" data-i="create"></a><a href="/welcome/login.html" data-i="login"></a><a href="/welcome/recuperar.html" data-i="reset"></a></div></details>
+    <details><summary><span data-i="f_support"></span><span>+</span></summary><div class="links"><a href="https://t.me/gicomnione">Telegram</a><a href="/welcome/termos.html" data-i="terms"></a><a href="/welcome/privacidade.html" data-i="privacy"></a></div></details>
+    <div class="social">
+      <a href="https://t.me/gicomnione" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.8 10.7c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15c.3-1.3-.5-1.9-1.7-1.7zM8.3 13.2l10-6.3c.5-.3.9-.1.6.2l-8.2 7.4-.3 3.4z"/></svg></a>
+      <a href="https://x.com/gomnexoxlm" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9.1L1 2h7l4.8 6.4zm-1.2 18h1.9L7.1 3.9H5.1z"/></svg></a>
+    </div>
+    <div class="prefs" data-linguas></div>
+    <div class="legal">
+      <b data-i="risk"></b> <span data-i="riskp"></span>
+      <div class="copy">GOMNI ONE © 2026 · <span data-i="region"></span> · v__VERSAO__</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var T={
+    en:{login:'Log In',signup:'Sign Up',signupnow:'Sign Up Now',create:'Create account',have:'I have an account',
+      h1:'Your financial world. In one place.',h1p:'Accounts, markets and digital assets. One entry to the whole GOMNI ecosystem, now on GOMNEX.',
+      m_bank:'Bank',m_markets:'Markets',m_trade:'Trade',m_convert:'Convert',m_earn:'Earn',m_bonds:'Bonds',m_support:'24/7 Community Support',
+      trust:'USERS TRUST GOMNI ONE',trustp:'Exchange, trade, staking and payments in one account.',ledgerval:'Value on the ledger',gicstk:'GIC in staking',verif:'Verifiable ledger, entry by entry',
+      t_pop:'Popular',t_all:'All',loading:'Loading prices…',viewall:'View All ›',nodata:'No prices in this list.',noprices:'Prices unavailable right now.',
+      one:'One entry',oneh:'Everything you need, with one account.',open:'Open →',
+      f_bank:'Accounts, cards, transfers by email and payments.',f_swap:'Swap any asset for GOMNEX assets at the live ZeroSwap price.',f_stake:'Stake vOMNI and GIC and earn with transparent terms.',
+      safu:'FUNDS ARE VERIFIABLE',safup:'Every balance on GOMNI ONE comes from a double-entry ledger that is checked entry by entry. The numbers on this page are read live from it.',entries:'entries on the ledger',
+      s_contr:'Active staking contracts',s_bonds:'Bonds subscribed',s_mov:'Movements in the last 24h',
+      apph:'Trade on the go. Anywhere, anytime.',appp:'GOMNI ONE works in your phone browser. Add it to your home screen.',balance:'Total Balance (USDT)',
+      faq:'Frequently Asked Questions',cta2:'Secure, low-fee trading on GOMNI ONE',
+      f_about:'About',f_products:'Products',f_service:'Service',f_support:'Support',community:'Community',reset:'Reset password',terms:'Terms of use',privacy:'Privacy policy',
+      risk:'Risk warning.',riskp:'Virtual asset prices can be volatile. The value of your investment may go down or up and you may not get back the amount invested. You are solely responsible for your investment decisions.',region:'Available services depend on your region.',
+      faqs:[['What is GOMNI ONE?','GOMNI ONE is the platform of the GOMNEX ecosystem. In one account you can bank, swap, trade spot and futures, stake GIC and vOMNI, subscribe bonds and send funds to other users by email.'],['How do I buy crypto?','Create an account, deposit USDT, BNB, ETH or another supported asset, and use Convert to buy GOMNI or any listed asset.'],['What is the GOMNEX network?','GOMNEX is the native network of the ecosystem, with GOMNI as its native coin and vOMNI for staking. Prices and swaps come from ZeroSwap on GOMNEX. Learn more at gomnex.com.'],['How can I earn with my assets?','Through staking, savings and bonds in the Earn section. Each product shows its terms and lock period before you confirm.'],['Are my funds safe?','Every balance is recorded on a double-entry ledger that is verified entry by entry. The numbers on this page are read live from that ledger.'],['Can I trade forex and commodities?','Yes. The Futures section offers perpetual contracts on crypto, forex pairs, indices and commodities.'],['Where can I get help?','In the official community on Telegram, t.me/gicomnione, available 24/7.']]},
+    pt:{login:'Entrar',signup:'Criar conta',signupnow:'Criar conta agora',create:'Criar conta',have:'Já tenho conta',
+      h1:'O teu mundo financeiro. Num só lugar.',h1p:'Contas, mercados e activos digitais. Uma entrada para todo o ecossistema GOMNI, agora na GOMNEX.',
+      m_bank:'Banco',m_markets:'Mercados',m_trade:'Negociar',m_convert:'Converter',m_earn:'Rendimento',m_bonds:'Obrigações',m_support:'Apoio da comunidade 24/7',
+      trust:'UTILIZADORES CONFIAM NA GOMNI ONE',trustp:'Câmbio, negociação, staking e pagamentos numa só conta.',ledgerval:'Valor no livro',gicstk:'GIC em staking',verif:'Livro verificável, lançamento a lançamento',
+      t_pop:'Populares',t_all:'Todos',loading:'A carregar preços…',viewall:'Ver todos ›',nodata:'Sem preços nesta lista.',noprices:'Preços indisponíveis de momento.',
+      one:'Uma entrada',oneh:'Tudo o que precisas, com uma só conta.',open:'Abrir →',
+      f_bank:'Contas, cartões, envios por email e pagamentos.',f_swap:'Troca qualquer activo por activos GOMNEX ao preço vivo da ZeroSwap.',f_stake:'Faz staking de vOMNI e GIC com condições transparentes.',
+      safu:'OS FUNDOS SÃO VERIFICÁVEIS',safup:'Cada saldo na GOMNI ONE vem de um livro de dupla entrada, verificado lançamento a lançamento. Os números desta página são lidos dele em directo.',entries:'lançamentos no livro',
+      s_contr:'Contratos de staking activos',s_bonds:'Obrigações subscritas',s_mov:'Movimentos nas últimas 24h',
+      apph:'Negoceia onde estiveres. A qualquer hora.',appp:'A GOMNI ONE funciona no browser do telemóvel. Adiciona ao ecrã principal.',balance:'Saldo total (USDT)',
+      faq:'Perguntas frequentes',cta2:'Negociação segura e com taxas baixas na GOMNI ONE',
+      f_about:'Sobre',f_products:'Produtos',f_service:'Serviço',f_support:'Apoio',community:'Comunidade',reset:'Recuperar password',terms:'Termos',privacy:'Privacidade',
+      risk:'Aviso de risco.',riskp:'Os preços dos activos virtuais podem ser voláteis. O valor do investimento pode subir ou descer e podes não recuperar o montante investido. És o único responsável pelas tuas decisões de investimento.',region:'Os serviços disponíveis dependem da tua região.',
+      faqs:[['O que é a GOMNI ONE?','A GOMNI ONE é a plataforma do ecossistema GOMNEX. Numa só conta tens banco, swap, negociação spot e futuros, staking de GIC e vOMNI, obrigações e envios por email.'],['Como compro cripto?','Cria conta, deposita USDT, BNB, ETH ou outro activo suportado e usa Converter para comprar GOMNI ou qualquer activo listado.'],['O que é a rede GOMNEX?','A GOMNEX é a rede nativa do ecossistema, com a GOMNI como moeda nativa e a vOMNI para staking. Preços e trocas vêm da ZeroSwap na GOMNEX. Sabe mais em gomnex.com.'],['Como rentabilizo os meus activos?','Com staking, poupança e obrigações na secção Rendimento. Cada produto mostra as condições e o prazo antes de confirmares.'],['Os meus fundos estão seguros?','Cada saldo é registado num livro de dupla entrada, verificado lançamento a lançamento. Os números desta página são lidos desse livro em directo.'],['Posso negociar forex e matérias-primas?','Sim. A secção Futuros tem contratos perpétuos sobre cripto, pares forex, índices e matérias-primas.'],['Onde peço ajuda?','Na comunidade oficial no Telegram, t.me/gicomnione, disponível 24/7.']]},
+    es:{login:'Iniciar sesión',signup:'Crear cuenta',signupnow:'Crear cuenta ahora',create:'Crear cuenta',have:'Ya tengo cuenta',
+      h1:'Tu mundo financiero. En un solo lugar.',h1p:'Cuentas, mercados y activos digitales. Una entrada a todo el ecosistema GOMNI, ahora en GOMNEX.',
+      m_bank:'Banco',m_markets:'Mercados',m_trade:'Operar',m_convert:'Convertir',m_earn:'Rendimiento',m_bonds:'Bonos',m_support:'Soporte de la comunidad 24/7',
+      trust:'USUARIOS CONFÍAN EN GOMNI ONE',trustp:'Cambio, trading, staking y pagos en una sola cuenta.',ledgerval:'Valor en el libro',gicstk:'GIC en staking',verif:'Libro verificable, asiento por asiento',
+      t_pop:'Populares',t_all:'Todos',loading:'Cargando precios…',viewall:'Ver todos ›',nodata:'Sin precios en esta lista.',noprices:'Precios no disponibles ahora.',
+      one:'Una entrada',oneh:'Todo lo que necesitas, con una sola cuenta.',open:'Abrir →',
+      f_bank:'Cuentas, tarjetas, envíos por email y pagos.',f_swap:'Cambia cualquier activo por activos GOMNEX al precio en vivo de ZeroSwap.',f_stake:'Haz staking de vOMNI y GIC con condiciones transparentes.',
+      safu:'LOS FONDOS SON VERIFICABLES',safup:'Cada saldo en GOMNI ONE viene de un libro de doble entrada, verificado asiento por asiento. Los números de esta página se leen de él en directo.',entries:'asientos en el libro',
+      s_contr:'Contratos de staking activos',s_bonds:'Bonos suscritos',s_mov:'Movimientos en las últimas 24h',
+      apph:'Opera donde estés. A cualquier hora.',appp:'GOMNI ONE funciona en el navegador del móvil. Añádela a la pantalla de inicio.',balance:'Saldo total (USDT)',
+      faq:'Preguntas frecuentes',cta2:'Trading seguro y con comisiones bajas en GOMNI ONE',
+      f_about:'Acerca de',f_products:'Productos',f_service:'Servicio',f_support:'Soporte',community:'Comunidad',reset:'Recuperar contraseña',terms:'Términos',privacy:'Privacidad',
+      risk:'Aviso de riesgo.',riskp:'Los precios de los activos virtuales pueden ser volátiles. El valor de tu inversión puede subir o bajar y puede que no recuperes el importe invertido. Eres el único responsable de tus decisiones de inversión.',region:'Los servicios disponibles dependen de tu región.',
+      faqs:[['¿Qué es GOMNI ONE?','GOMNI ONE es la plataforma del ecosistema GOMNEX. En una sola cuenta tienes banco, swap, trading spot y futuros, staking de GIC y vOMNI, bonos y envíos por email.'],['¿Cómo compro cripto?','Crea una cuenta, deposita USDT, BNB, ETH u otro activo soportado y usa Convertir para comprar GOMNI o cualquier activo listado.'],['¿Qué es la red GOMNEX?','GOMNEX es la red nativa del ecosistema, con GOMNI como moneda nativa y vOMNI para staking. Precios y swaps vienen de ZeroSwap en GOMNEX. Más en gomnex.com.'],['¿Cómo rentabilizo mis activos?','Con staking, ahorro y bonos en la sección Rendimiento. Cada producto muestra sus condiciones y plazo antes de confirmar.'],['¿Están seguros mis fondos?','Cada saldo se registra en un libro de doble entrada, verificado asiento por asiento. Los números de esta página se leen de ese libro en directo.'],['¿Puedo operar forex y materias primas?','Sí. La sección Futuros ofrece contratos perpetuos sobre cripto, pares forex, índices y materias primas.'],['¿Dónde pido ayuda?','En la comunidad oficial en Telegram, t.me/gicomnione, disponible 24/7.']]},
+    fr:{login:'Se connecter',signup:'Créer un compte',signupnow:'Créer un compte maintenant',create:'Créer un compte',have:"J'ai déjà un compte",
+      h1:'Votre monde financier. En un seul endroit.',h1p:"Comptes, marchés et actifs numériques. Une seule entrée vers tout l'écosystème GOMNI, désormais sur GOMNEX.",
+      m_bank:'Banque',m_markets:'Marchés',m_trade:'Trader',m_convert:'Convertir',m_earn:'Rendement',m_bonds:'Obligations',m_support:'Support communautaire 24/7',
+      trust:'UTILISATEURS FONT CONFIANCE À GOMNI ONE',trustp:'Change, trading, staking et paiements dans un seul compte.',ledgerval:'Valeur au grand livre',gicstk:'GIC en staking',verif:'Grand livre vérifiable, écriture par écriture',
+      t_pop:'Populaires',t_all:'Tous',loading:'Chargement des prix…',viewall:'Voir tout ›',nodata:'Aucun prix dans cette liste.',noprices:'Prix indisponibles pour le moment.',
+      one:'Une seule entrée',oneh:"Tout ce qu'il vous faut, avec un seul compte.",open:'Ouvrir →',
+      f_bank:'Comptes, cartes, envois par email et paiements.',f_swap:"Échangez n'importe quel actif contre des actifs GOMNEX au prix en direct de ZeroSwap.",f_stake:'Stakez vOMNI et GIC avec des conditions transparentes.',
+      safu:'LES FONDS SONT VÉRIFIABLES',safup:"Chaque solde sur GOMNI ONE provient d'un grand livre en partie double, vérifié écriture par écriture. Les chiffres de cette page en sont lus en direct.",entries:'écritures au grand livre',
+      s_contr:'Contrats de staking actifs',s_bonds:'Obligations souscrites',s_mov:'Mouvements des dernières 24h',
+      apph:"Tradez où que vous soyez. À tout moment.",appp:"GOMNI ONE fonctionne dans le navigateur de votre téléphone. Ajoutez-la à l'écran d'accueil.",balance:'Solde total (USDT)',
+      faq:'Questions fréquentes',cta2:'Trading sécurisé et à frais réduits sur GOMNI ONE',
+      f_about:'À propos',f_products:'Produits',f_service:'Service',f_support:'Support',community:'Communauté',reset:'Réinitialiser le mot de passe',terms:"Conditions d'utilisation",privacy:'Confidentialité',
+      risk:'Avertissement sur les risques.',riskp:"Les prix des actifs virtuels peuvent être volatils. La valeur de votre investissement peut baisser ou monter et vous pourriez ne pas récupérer le montant investi. Vous êtes seul responsable de vos décisions d'investissement.",region:'Les services disponibles dépendent de votre région.',
+      faqs:[["Qu'est-ce que GOMNI ONE ?","GOMNI ONE est la plateforme de l'écosystème GOMNEX. Avec un seul compte, vous avez la banque, le swap, le trading spot et futures, le staking de GIC et vOMNI, les obligations et les envois par email."],['Comment acheter des cryptos ?','Créez un compte, déposez USDT, BNB, ETH ou un autre actif pris en charge, puis utilisez Convertir pour acheter GOMNI ou tout actif listé.'],["Qu'est-ce que le réseau GOMNEX ?","GOMNEX est le réseau natif de l'écosystème, avec GOMNI comme monnaie native et vOMNI pour le staking. Les prix et les swaps viennent de ZeroSwap sur GOMNEX. En savoir plus sur gomnex.com."],['Comment faire fructifier mes actifs ?','Par le staking, l\'épargne et les obligations dans la section Rendement. Chaque produit affiche ses conditions et sa durée avant confirmation.'],['Mes fonds sont-ils en sécurité ?','Chaque solde est enregistré dans un grand livre en partie double, vérifié écriture par écriture. Les chiffres de cette page en sont lus en direct.'],['Puis-je trader le forex et les matières premières ?','Oui. La section Futures propose des contrats perpétuels sur les cryptos, les paires forex, les indices et les matières premières.'],["Où obtenir de l'aide ?",'Dans la communauté officielle sur Telegram, t.me/gicomnione, disponible 24/7.']]}
+  };
+  var NOMESL={en:'English',pt:'Português',es:'Español',fr:'Français'};
+  var lingua='en';
+  try{var g=localStorage.getItem('gomni.lingua');if(g&&T[g])lingua=g;}catch(e){}
+
+  function aplicar(){
+    var d=T[lingua];document.documentElement.lang=lingua;
+    document.querySelectorAll('[data-i]').forEach(function(el){var k=el.getAttribute('data-i');if(d[k]!=null)el.textContent=d[k];});
+    document.getElementById('faqs').innerHTML=d.faqs.map(function(f,i){return '<details><summary><span class="n">'+(i+1)+'</span>'+f[0]+'<span class="mais">+</span></summary><div class="r">'+f[1]+'</div></details>';}).join('');
+    document.querySelectorAll('[data-linguas]').forEach(function(z){
+      z.innerHTML=Object.keys(T).map(function(k){return '<button data-l="'+k+'" class="'+(k===lingua?'activo':'')+'">'+NOMESL[k]+'</button>';}).join('');
+    });
+    desenhar();
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-l]');if(!b)return;
+    lingua=b.getAttribute('data-l');try{localStorage.setItem('gomni.lingua',lingua);}catch(x){}
+    aplicar();
+  });
+
+  var menu=document.getElementById('menu');
+  function abrir(){menu.classList.add('aberto');menu.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+  function fechar(){menu.classList.remove('aberto');menu.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+  document.getElementById('abrir').onclick=abrir;
+  document.getElementById('fechar').onclick=fechar;
+  menu.querySelectorAll('[data-fecha]').forEach(function(a){a.onclick=fechar;});
+  menu.querySelectorAll('[data-grupo]').forEach(function(b){b.onclick=function(){b.parentNode.classList.toggle('aberto');};});
+
+  var LOGOS={'BTC':'/estatico/coins/btc.png','ETH':'/estatico/bk/brand/coin-ETH.png','BNB':'/estatico/bk/brand/coin-BNB.png','POL':'/estatico/bk/brand/coin-POL.png','MATIC':'/estatico/bk/brand/coin-POL.png','USDT':'/estatico/coins/usdt.png','gomnex:GOMNI':'/estatico/coins/gomni-606.png'};
+  var REDES={bsc:'BNB Smart Chain',ethereum:'Ethereum',polygon:'Polygon',gomnex:'GOMNEX'};
+  var NOMES={BTC:'Bitcoin',ETH:'Ethereum',BNB:'BNB',USDT:'Tether',USDC:'USD Coin',XRP:'XRP',SOL:'Solana',DOGE:'Dogecoin',POL:'Polygon',GOMNI:'GOMNI'};
+  var ESTAVEIS=['USDT','USDC','DAI','BUSD'];
+  var dados=[],tab='populares',precos={},carregado=false,falhou=false;
+
+  function n(x){x=Number(x);return isFinite(x)?x:0;}
+  function fmt(v,c){return v.toLocaleString('en-US',{minimumFractionDigits:c,maximumFractionDigits:c});}
+  function preco(v){if(v>=1)return '$'+fmt(v,2);if(v>=0.01)return '$'+fmt(v,4);return '$'+fmt(v,6);}
+  function curto(v){if(v>=1e9)return fmt(v/1e9,1)+'B';if(v>=1e6)return fmt(v/1e6,1)+'M';if(v>=1e3)return fmt(v/1e3,1)+'K';return fmt(v,0);}
+  function texto(el,t){var e=document.getElementById(el);if(e)e.textContent=t;}
+
+  function montar(r){
+    var mapa={};
+    (r.cotacoes||[]).forEach(function(c){
+      var id=c.activo||c.id||c.asset;if(!id)return;
+      var pts=c.pontos||[];var ultimo=pts.length?n(pts[pts.length-1].v):n(c.usd);
+      var antes=n(c.ha24h)||(pts.length?n(pts[0].v):0);
+      mapa[id]={id:id,preco:n(c.usd)||ultimo,antes:antes};
+    });
+    Object.keys(r.precoPorActivo||{}).forEach(function(id){
+      if(!mapa[id])mapa[id]={id:id,preco:n(r.precoPorActivo[id]),antes:0};
+      else if(!mapa[id].preco)mapa[id].preco=n(r.precoPorActivo[id]);
+    });
+    var vistos={},lista=[];
+    Object.keys(mapa).forEach(function(id){
+      var m=mapa[id];var p=id.split(':');var rede=p.length>1?p[0]:'';var sim=(p[1]||p[0]).toUpperCase();
+      if(rede==='bank'||rede==='fiat'||rede==='omniledger'||rede==='gicomni'||sim==='VOMNI'||sim==='GUSDT'||!(m.preco>0))return;
+      var nativa=(rede==='gomnex');var chave=nativa?id:sim;
+      if(vistos[chave])return;vistos[chave]=1;
+      m.rede=rede;m.sim=sim;m.nativa=nativa;m.var=m.antes>0?(m.preco/m.antes-1)*100:0;m.img=LOGOS[id]||LOGOS[sim]||'';
+      precos[chave]=m.preco;lista.push(m);
+    });
+    var ordem=['BTC','ETH','BNB','SOL','XRP','DOGE','GOMNI','USDT','USDC'];
+    lista.sort(function(a,b){var ia=ordem.indexOf(a.sim),ib=ordem.indexOf(b.sim);ia=ia<0?99:ia;ib=ib<0?99:ib;return ia-ib||b.preco-a.preco;});
+    return lista;
+  }
+
+  function desenhar(){
+    var el=document.getElementById('lista'),d=T[lingua];
+    if(falhou){el.innerHTML='<div class="vazio">'+d.noprices+'</div>';return;}
+    if(!carregado){el.innerHTML='<div class="vazio">'+d.loading+'</div>';return;}
+    var l=dados.filter(function(m){
+      if(tab==='gomnex')return m.rede==='gomnex';
+      if(tab==='estaveis')return ESTAVEIS.indexOf(m.sim)>=0;
+      if(tab==='todos')return true;
+      return ESTAVEIS.indexOf(m.sim)<0;
+    }).slice(0,tab==='todos'?40:10);
+    if(!l.length){el.innerHTML='<div class="vazio">'+d.nodata+'</div>';return;}
+    el.innerHTML=l.map(function(m){
+      var cls=m.var>0.0001?'sobe':(m.var<-0.0001?'desce':'');var sinal=m.var>0?'+':'';
+      var logo=m.img?'<img src="'+m.img+'" alt="" onerror="this.outerHTML=\'<div class=letra>'+m.sim.slice(0,4)+'</div>\'">':'<div class="letra">'+m.sim.slice(0,4)+'</div>';
+      var sub=m.nativa?(REDES[m.rede]||m.rede):(NOMES[m.sim]||m.sim);
+      return '<a class="linha" href="/welcome/login.html"><div class="moeda">'+logo+'<div class="nome"><b>'+m.sim+'</b><small>'+sub+'</small></div></div><div class="preco num">'+preco(m.preco)+'</div><div class="var num '+cls+'">'+sinal+fmt(m.var,2)+'%</div></a>';
+    }).join('');
+  }
+
+  document.getElementById('tabs').addEventListener('click',function(e){
+    var b=e.target.closest('.tab');if(!b)return;
+    tab=b.getAttribute('data-tab');
+    this.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('activo',t===b);});
+    desenhar();
+  });
+
+  function carregar(){
+    fetch('/api/publico/resumo',{cache:'no-store'}).then(function(r){return r.json();}).then(function(r){
+      texto('contas',fmt(n(r.contas),0));
+      texto('valorLivro','$'+curto(n(r.valorNoLivroUsd)));
+      texto('staking',curto(n(r.gicEmStaking)));
+      texto('contratos',fmt(n(r.contratosStaking),0));
+      texto('obrigacoes',fmt(n(r.obrigacoesSubscritas),0));
+      var a=r.actividade24h||[];var mov=a.reduce(function(s,x){return s+n(x.movimentos);},0);
+      texto('movimentos',fmt(mov,0));
+      texto('registos',fmt(n((r.livro&&(r.livro.registos||r.livro.lancamentos))||r.bloco),0));
+      dados=montar(r);carregado=true;falhou=false;desenhar();
+      texto('mockVal','$'+fmt(n(r.valorNoLivroUsd),2));
+      if(precos['gomnex:GOMNI'])texto('mockGomni',preco(precos['gomnex:GOMNI']));
+      if(precos['BTC'])texto('mockBtc',preco(precos['BTC']));
+      if(precos['BNB'])texto('mockBnb',preco(precos['BNB']));
+    }).catch(function(){falhou=true;desenhar();});
+  }
+  aplicar();carregar();setInterval(carregar,15000);
+})();
+</script>
+</body>
+</html>
